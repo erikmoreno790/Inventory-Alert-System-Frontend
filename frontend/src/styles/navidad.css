@@ -1,0 +1,419 @@
+/* =====================================================================
+   Tema navideño (CR-2026-004)
+   Se activa con la clase `tema-navidad` en <html> (ver src/theme/tema.js).
+   En lugar de cambiar las clases de cada página, se reasignan las variables
+   de color de Tailwind 4 a la paleta de la plantilla navideña del PDF:
+   verde bosque #123d32, rojo vino #772e3d, dorado #d6b979, blanco cálido #fbf8f0.
+   Estas reglas van fuera de @layer, así que prevalecen sobre las de Tailwind.
+   ===================================================================== */
+
+html.tema-navidad {
+    /* calido */
+    --navidad-calido-50: #fbf8f0;
+    --navidad-calido-100: #f3f0e6;
+    --navidad-calido-200: #e6e3d6;
+    --navidad-calido-300: #d2cfbf;
+    --navidad-calido-400: #a9ab9c;
+    --navidad-calido-500: #7d8579;
+    --navidad-calido-600: #5d6c63;
+    --navidad-calido-700: #43544a;
+    --navidad-calido-800: #2b4239;
+    --navidad-calido-900: #18392f;
+    --navidad-calido-950: #0f241d;
+    /* bosque */
+    --navidad-bosque-50: #eef5f0;
+    --navidad-bosque-100: #d6e7dc;
+    --navidad-bosque-200: #afcfbb;
+    --navidad-bosque-300: #7fae93;
+    --navidad-bosque-400: #528a6e;
+    --navidad-bosque-500: #357055;
+    --navidad-bosque-600: #245547;
+    --navidad-bosque-700: #1d4c3f;
+    --navidad-bosque-800: #17443a;
+    --navidad-bosque-900: #123d32;
+    --navidad-bosque-950: #0b2620;
+    /* pino */
+    --navidad-pino-50: #edf7f0;
+    --navidad-pino-100: #d3ecdb;
+    --navidad-pino-200: #a8d8b8;
+    --navidad-pino-300: #74bd8f;
+    --navidad-pino-400: #46a06b;
+    --navidad-pino-500: #2d8655;
+    --navidad-pino-600: #226d45;
+    --navidad-pino-700: #1d5839;
+    --navidad-pino-800: #194630;
+    --navidad-pino-900: #153a28;
+    --navidad-pino-950: #0a2015;
+    /* vino */
+    --navidad-vino-50: #fbf1f2;
+    --navidad-vino-100: #f5dfe2;
+    --navidad-vino-200: #ebc0c6;
+    --navidad-vino-300: #dc96a0;
+    --navidad-vino-400: #c66674;
+    --navidad-vino-500: #a34756;
+    --navidad-vino-600: #8c3949;
+    --navidad-vino-700: #772e3d;
+    --navidad-vino-800: #622632;
+    --navidad-vino-900: #4f1f29;
+    --navidad-vino-950: #2e1117;
+    /* rojo */
+    --navidad-rojo-50: #fdf0f0;
+    --navidad-rojo-100: #fadcdc;
+    --navidad-rojo-200: #f4b8b9;
+    --navidad-rojo-300: #ea8a8d;
+    --navidad-rojo-400: #dc5a60;
+    --navidad-rojo-500: #c8363f;
+    --navidad-rojo-600: #a92733;
+    --navidad-rojo-700: #8b1f2b;
+    --navidad-rojo-800: #721c26;
+    --navidad-rojo-900: #5e1a22;
+    --navidad-rojo-950: #340b10;
+    /* dorado */
+    --navidad-dorado-50: #fcf8ef;
+    --navidad-dorado-100: #f7eed8;
+    --navidad-dorado-200: #efdcb0;
+    --navidad-dorado-300: #e5c98f;
+    --navidad-dorado-400: #d6b979;
+    --navidad-dorado-500: #c4a05a;
+    --navidad-dorado-600: #a88443;
+    --navidad-dorado-700: #866636;
+    --navidad-dorado-800: #6b512e;
+    --navidad-dorado-900: #574328;
+    --navidad-dorado-950: #312414;
+    /* cobre */
+    --navidad-cobre-50: #fcf4ec;
+    --navidad-cobre-100: #f8e4d0;
+    --navidad-cobre-200: #f0c8a0;
+    --navidad-cobre-300: #e5a66f;
+    --navidad-cobre-400: #d88a4b;
+    --navidad-cobre-500: #c27032;
+    --navidad-cobre-600: #a35a27;
+    --navidad-cobre-700: #844722;
+    --navidad-cobre-800: #6a3a1f;
+    --navidad-cobre-900: #57311c;
+    --navidad-cobre-950: #30180c;
+
+    /* Familias de Tailwind → escalas navideñas */
+    --color-gray-50: var(--navidad-calido-50);
+    --color-gray-100: var(--navidad-calido-100);
+    --color-gray-200: var(--navidad-calido-200);
+    --color-gray-300: var(--navidad-calido-300);
+    --color-gray-400: var(--navidad-calido-400);
+    --color-gray-500: var(--navidad-calido-500);
+    --color-gray-600: var(--navidad-calido-600);
+    --color-gray-700: var(--navidad-calido-700);
+    --color-gray-800: var(--navidad-calido-800);
+    --color-gray-900: var(--navidad-calido-900);
+    --color-gray-950: var(--navidad-calido-950);
+    --color-slate-50: var(--navidad-calido-50);
+    --color-slate-100: var(--navidad-calido-100);
+    --color-slate-200: var(--navidad-calido-200);
+    --color-slate-300: var(--navidad-calido-300);
+    --color-slate-400: var(--navidad-calido-400);
+    --color-slate-500: var(--navidad-calido-500);
+    --color-slate-600: var(--navidad-calido-600);
+    --color-slate-700: var(--navidad-calido-700);
+    --color-slate-800: var(--navidad-calido-800);
+    --color-slate-900: var(--navidad-calido-900);
+    --color-slate-950: var(--navidad-calido-950);
+    --color-zinc-50: var(--navidad-calido-50);
+    --color-zinc-100: var(--navidad-calido-100);
+    --color-zinc-200: var(--navidad-calido-200);
+    --color-zinc-300: var(--navidad-calido-300);
+    --color-zinc-400: var(--navidad-calido-400);
+    --color-zinc-500: var(--navidad-calido-500);
+    --color-zinc-600: var(--navidad-calido-600);
+    --color-zinc-700: var(--navidad-calido-700);
+    --color-zinc-800: var(--navidad-calido-800);
+    --color-zinc-900: var(--navidad-calido-900);
+    --color-zinc-950: var(--navidad-calido-950);
+    --color-neutral-50: var(--navidad-calido-50);
+    --color-neutral-100: var(--navidad-calido-100);
+    --color-neutral-200: var(--navidad-calido-200);
+    --color-neutral-300: var(--navidad-calido-300);
+    --color-neutral-400: var(--navidad-calido-400);
+    --color-neutral-500: var(--navidad-calido-500);
+    --color-neutral-600: var(--navidad-calido-600);
+    --color-neutral-700: var(--navidad-calido-700);
+    --color-neutral-800: var(--navidad-calido-800);
+    --color-neutral-900: var(--navidad-calido-900);
+    --color-neutral-950: var(--navidad-calido-950);
+    --color-stone-50: var(--navidad-calido-50);
+    --color-stone-100: var(--navidad-calido-100);
+    --color-stone-200: var(--navidad-calido-200);
+    --color-stone-300: var(--navidad-calido-300);
+    --color-stone-400: var(--navidad-calido-400);
+    --color-stone-500: var(--navidad-calido-500);
+    --color-stone-600: var(--navidad-calido-600);
+    --color-stone-700: var(--navidad-calido-700);
+    --color-stone-800: var(--navidad-calido-800);
+    --color-stone-900: var(--navidad-calido-900);
+    --color-stone-950: var(--navidad-calido-950);
+    --color-blue-50: var(--navidad-bosque-50);
+    --color-blue-100: var(--navidad-bosque-100);
+    --color-blue-200: var(--navidad-bosque-200);
+    --color-blue-300: var(--navidad-bosque-300);
+    --color-blue-400: var(--navidad-bosque-400);
+    --color-blue-500: var(--navidad-bosque-500);
+    --color-blue-600: var(--navidad-bosque-600);
+    --color-blue-700: var(--navidad-bosque-700);
+    --color-blue-800: var(--navidad-bosque-800);
+    --color-blue-900: var(--navidad-bosque-900);
+    --color-blue-950: var(--navidad-bosque-950);
+    --color-sky-50: var(--navidad-bosque-50);
+    --color-sky-100: var(--navidad-bosque-100);
+    --color-sky-200: var(--navidad-bosque-200);
+    --color-sky-300: var(--navidad-bosque-300);
+    --color-sky-400: var(--navidad-bosque-400);
+    --color-sky-500: var(--navidad-bosque-500);
+    --color-sky-600: var(--navidad-bosque-600);
+    --color-sky-700: var(--navidad-bosque-700);
+    --color-sky-800: var(--navidad-bosque-800);
+    --color-sky-900: var(--navidad-bosque-900);
+    --color-sky-950: var(--navidad-bosque-950);
+    --color-cyan-50: var(--navidad-bosque-50);
+    --color-cyan-100: var(--navidad-bosque-100);
+    --color-cyan-200: var(--navidad-bosque-200);
+    --color-cyan-300: var(--navidad-bosque-300);
+    --color-cyan-400: var(--navidad-bosque-400);
+    --color-cyan-500: var(--navidad-bosque-500);
+    --color-cyan-600: var(--navidad-bosque-600);
+    --color-cyan-700: var(--navidad-bosque-700);
+    --color-cyan-800: var(--navidad-bosque-800);
+    --color-cyan-900: var(--navidad-bosque-900);
+    --color-cyan-950: var(--navidad-bosque-950);
+    --color-green-50: var(--navidad-pino-50);
+    --color-green-100: var(--navidad-pino-100);
+    --color-green-200: var(--navidad-pino-200);
+    --color-green-300: var(--navidad-pino-300);
+    --color-green-400: var(--navidad-pino-400);
+    --color-green-500: var(--navidad-pino-500);
+    --color-green-600: var(--navidad-pino-600);
+    --color-green-700: var(--navidad-pino-700);
+    --color-green-800: var(--navidad-pino-800);
+    --color-green-900: var(--navidad-pino-900);
+    --color-green-950: var(--navidad-pino-950);
+    --color-emerald-50: var(--navidad-pino-50);
+    --color-emerald-100: var(--navidad-pino-100);
+    --color-emerald-200: var(--navidad-pino-200);
+    --color-emerald-300: var(--navidad-pino-300);
+    --color-emerald-400: var(--navidad-pino-400);
+    --color-emerald-500: var(--navidad-pino-500);
+    --color-emerald-600: var(--navidad-pino-600);
+    --color-emerald-700: var(--navidad-pino-700);
+    --color-emerald-800: var(--navidad-pino-800);
+    --color-emerald-900: var(--navidad-pino-900);
+    --color-emerald-950: var(--navidad-pino-950);
+    --color-teal-50: var(--navidad-pino-50);
+    --color-teal-100: var(--navidad-pino-100);
+    --color-teal-200: var(--navidad-pino-200);
+    --color-teal-300: var(--navidad-pino-300);
+    --color-teal-400: var(--navidad-pino-400);
+    --color-teal-500: var(--navidad-pino-500);
+    --color-teal-600: var(--navidad-pino-600);
+    --color-teal-700: var(--navidad-pino-700);
+    --color-teal-800: var(--navidad-pino-800);
+    --color-teal-900: var(--navidad-pino-900);
+    --color-teal-950: var(--navidad-pino-950);
+    --color-lime-50: var(--navidad-pino-50);
+    --color-lime-100: var(--navidad-pino-100);
+    --color-lime-200: var(--navidad-pino-200);
+    --color-lime-300: var(--navidad-pino-300);
+    --color-lime-400: var(--navidad-pino-400);
+    --color-lime-500: var(--navidad-pino-500);
+    --color-lime-600: var(--navidad-pino-600);
+    --color-lime-700: var(--navidad-pino-700);
+    --color-lime-800: var(--navidad-pino-800);
+    --color-lime-900: var(--navidad-pino-900);
+    --color-lime-950: var(--navidad-pino-950);
+    --color-indigo-50: var(--navidad-vino-50);
+    --color-indigo-100: var(--navidad-vino-100);
+    --color-indigo-200: var(--navidad-vino-200);
+    --color-indigo-300: var(--navidad-vino-300);
+    --color-indigo-400: var(--navidad-vino-400);
+    --color-indigo-500: var(--navidad-vino-500);
+    --color-indigo-600: var(--navidad-vino-600);
+    --color-indigo-700: var(--navidad-vino-700);
+    --color-indigo-800: var(--navidad-vino-800);
+    --color-indigo-900: var(--navidad-vino-900);
+    --color-indigo-950: var(--navidad-vino-950);
+    --color-violet-50: var(--navidad-vino-50);
+    --color-violet-100: var(--navidad-vino-100);
+    --color-violet-200: var(--navidad-vino-200);
+    --color-violet-300: var(--navidad-vino-300);
+    --color-violet-400: var(--navidad-vino-400);
+    --color-violet-500: var(--navidad-vino-500);
+    --color-violet-600: var(--navidad-vino-600);
+    --color-violet-700: var(--navidad-vino-700);
+    --color-violet-800: var(--navidad-vino-800);
+    --color-violet-900: var(--navidad-vino-900);
+    --color-violet-950: var(--navidad-vino-950);
+    --color-purple-50: var(--navidad-vino-50);
+    --color-purple-100: var(--navidad-vino-100);
+    --color-purple-200: var(--navidad-vino-200);
+    --color-purple-300: var(--navidad-vino-300);
+    --color-purple-400: var(--navidad-vino-400);
+    --color-purple-500: var(--navidad-vino-500);
+    --color-purple-600: var(--navidad-vino-600);
+    --color-purple-700: var(--navidad-vino-700);
+    --color-purple-800: var(--navidad-vino-800);
+    --color-purple-900: var(--navidad-vino-900);
+    --color-purple-950: var(--navidad-vino-950);
+    --color-fuchsia-50: var(--navidad-vino-50);
+    --color-fuchsia-100: var(--navidad-vino-100);
+    --color-fuchsia-200: var(--navidad-vino-200);
+    --color-fuchsia-300: var(--navidad-vino-300);
+    --color-fuchsia-400: var(--navidad-vino-400);
+    --color-fuchsia-500: var(--navidad-vino-500);
+    --color-fuchsia-600: var(--navidad-vino-600);
+    --color-fuchsia-700: var(--navidad-vino-700);
+    --color-fuchsia-800: var(--navidad-vino-800);
+    --color-fuchsia-900: var(--navidad-vino-900);
+    --color-fuchsia-950: var(--navidad-vino-950);
+    --color-pink-50: var(--navidad-vino-50);
+    --color-pink-100: var(--navidad-vino-100);
+    --color-pink-200: var(--navidad-vino-200);
+    --color-pink-300: var(--navidad-vino-300);
+    --color-pink-400: var(--navidad-vino-400);
+    --color-pink-500: var(--navidad-vino-500);
+    --color-pink-600: var(--navidad-vino-600);
+    --color-pink-700: var(--navidad-vino-700);
+    --color-pink-800: var(--navidad-vino-800);
+    --color-pink-900: var(--navidad-vino-900);
+    --color-pink-950: var(--navidad-vino-950);
+    --color-rose-50: var(--navidad-vino-50);
+    --color-rose-100: var(--navidad-vino-100);
+    --color-rose-200: var(--navidad-vino-200);
+    --color-rose-300: var(--navidad-vino-300);
+    --color-rose-400: var(--navidad-vino-400);
+    --color-rose-500: var(--navidad-vino-500);
+    --color-rose-600: var(--navidad-vino-600);
+    --color-rose-700: var(--navidad-vino-700);
+    --color-rose-800: var(--navidad-vino-800);
+    --color-rose-900: var(--navidad-vino-900);
+    --color-rose-950: var(--navidad-vino-950);
+    --color-red-50: var(--navidad-rojo-50);
+    --color-red-100: var(--navidad-rojo-100);
+    --color-red-200: var(--navidad-rojo-200);
+    --color-red-300: var(--navidad-rojo-300);
+    --color-red-400: var(--navidad-rojo-400);
+    --color-red-500: var(--navidad-rojo-500);
+    --color-red-600: var(--navidad-rojo-600);
+    --color-red-700: var(--navidad-rojo-700);
+    --color-red-800: var(--navidad-rojo-800);
+    --color-red-900: var(--navidad-rojo-900);
+    --color-red-950: var(--navidad-rojo-950);
+    --color-amber-50: var(--navidad-dorado-50);
+    --color-amber-100: var(--navidad-dorado-100);
+    --color-amber-200: var(--navidad-dorado-200);
+    --color-amber-300: var(--navidad-dorado-300);
+    --color-amber-400: var(--navidad-dorado-400);
+    --color-amber-500: var(--navidad-dorado-500);
+    --color-amber-600: var(--navidad-dorado-600);
+    --color-amber-700: var(--navidad-dorado-700);
+    --color-amber-800: var(--navidad-dorado-800);
+    --color-amber-900: var(--navidad-dorado-900);
+    --color-amber-950: var(--navidad-dorado-950);
+    --color-yellow-50: var(--navidad-dorado-50);
+    --color-yellow-100: var(--navidad-dorado-100);
+    --color-yellow-200: var(--navidad-dorado-200);
+    --color-yellow-300: var(--navidad-dorado-300);
+    --color-yellow-400: var(--navidad-dorado-400);
+    --color-yellow-500: var(--navidad-dorado-500);
+    --color-yellow-600: var(--navidad-dorado-600);
+    --color-yellow-700: var(--navidad-dorado-700);
+    --color-yellow-800: var(--navidad-dorado-800);
+    --color-yellow-900: var(--navidad-dorado-900);
+    --color-yellow-950: var(--navidad-dorado-950);
+    --color-orange-50: var(--navidad-cobre-50);
+    --color-orange-100: var(--navidad-cobre-100);
+    --color-orange-200: var(--navidad-cobre-200);
+    --color-orange-300: var(--navidad-cobre-300);
+    --color-orange-400: var(--navidad-cobre-400);
+    --color-orange-500: var(--navidad-cobre-500);
+    --color-orange-600: var(--navidad-cobre-600);
+    --color-orange-700: var(--navidad-cobre-700);
+    --color-orange-800: var(--navidad-cobre-800);
+    --color-orange-900: var(--navidad-cobre-900);
+    --color-orange-950: var(--navidad-cobre-950);
+
+    --color-white: #fffcf5;
+
+    --font-sans: 'DM Sans', 'Arimo', sans-serif;
+    --font-heading: 'Cormorant Garamond', 'Montserrat', serif;
+}
+
+html.tema-navidad body {
+    background-color: var(--navidad-calido-50);
+    color: var(--navidad-calido-900);
+}
+
+/* Títulos con la tipografía de la plantilla (Cormorant, peso medio) */
+html.tema-navidad h1,
+html.tema-navidad h2 {
+    font-weight: 600;
+    letter-spacing: 0.005em;
+}
+
+/* ---------- Menú lateral ---------- */
+html.tema-navidad .sidebar-container {
+    background-image: linear-gradient(to bottom, var(--navidad-bosque-900), var(--navidad-bosque-800) 60%, var(--navidad-bosque-700));
+    border-right: 3px solid var(--navidad-dorado-400);
+}
+
+html.tema-navidad .sidebar-container .nav-link-activo {
+    background-color: var(--navidad-vino-700);
+    box-shadow: inset 3px 0 0 var(--navidad-dorado-400);
+}
+
+html.tema-navidad .sidebar-container .nav-link-icono {
+    color: var(--navidad-dorado-300);
+}
+
+/* ---------- Adornos colgantes (esferas de la plantilla) ---------- */
+.adorno-colgante {
+    transform-origin: top center;
+    animation: adorno-balanceo 4.5s ease-in-out infinite;
+}
+
+.adorno-colgante:nth-child(2n) {
+    animation-duration: 5.5s;
+    animation-delay: -1.5s;
+}
+
+@keyframes adorno-balanceo {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+}
+
+/* ---------- Nieve ---------- */
+.nevada {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 45; /* sobre el contenido y el menú, debajo de los modales (z-50) */
+}
+
+.copo {
+    position: absolute;
+    top: 0;
+    color: #ffffff;
+    line-height: 1;
+    user-select: none;
+    filter: drop-shadow(0 0 1.5px rgba(18, 61, 50, 0.55));
+    animation-name: copo-caer;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+}
+
+@keyframes copo-caer {
+    from { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+    to { transform: translate3d(var(--deriva, 0px), 105vh, 0) rotate(var(--giro, 360deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nevada { display: none; }
+    .adorno-colgante { animation: none; }
+}

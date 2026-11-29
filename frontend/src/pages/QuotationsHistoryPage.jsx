@@ -6,8 +6,11 @@ import Sidebar from "../components/Sidebar";
 import api from "../api";
 import AlertMessage from "../components/AlertMessage";
 import { formatDateLocal } from "../utils/dateUtils";
+import { TreePine } from "lucide-react";
+import useTema from "../theme/useTema";
 
 const QuotationsHistoryPage = () => {
+  const { esNavidad } = useTema();
   const STORAGE_KEY = "quotationsHistoryState";
 
   const getSavedState = () => {
@@ -232,7 +235,8 @@ const QuotationsHistoryPage = () => {
         <main className="p-6 max-w-7xl mx-auto">
           {/* Encabezado */}
           <div className="flex justify-between items-center mb-6">
-            <h1 className="text-3xl font-bold text-gray-800">
+            <h1 className="text-3xl font-bold text-gray-800 flex items-center gap-3">
+              {esNavidad && <TreePine className="text-green-700" size={28} aria-hidden="true" />}
               Historial de Cotizaciones
             </h1>
             <div className="text-sm text-gray-600">

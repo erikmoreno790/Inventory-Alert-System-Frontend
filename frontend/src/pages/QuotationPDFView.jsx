@@ -6,6 +6,8 @@ import api from "../api";
 import '../styles/quotation-pdf.css';
 import logo from "../assets/logo.png";
 import { formatDateLocal } from "../utils/dateUtils";
+import useTema from "../theme/useTema";
+import CotizacionNavidad from "../components/navidad/CotizacionNavidad";
 
 const QuotationPDFView = () => {
   const navigate = useNavigate();
@@ -13,6 +15,7 @@ const QuotationPDFView = () => {
   const [quotation, setQuotation] = useState(null);
   const [loading, setLoading] = useState(true);
   const { id } = useParams();
+  const { esNavidad } = useTema();
 
   const formatCurrency = (value) => {
     if (typeof value !== "number") value = Number(value);
@@ -168,6 +171,9 @@ const QuotationPDFView = () => {
         </div>
 
         {/* PDF Document */}
+        {esNavidad ? (
+          <CotizacionNavidad quotation={quotation} />
+        ) : (
         <div ref={pdfRef} className="bg-white rounded-2xl shadow-2xl overflow-hidden">
           {/* Header - Gradient Professional */}
           <div className="relative bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-900 text-white p-8">
@@ -416,6 +422,7 @@ const QuotationPDFView = () => {
             </div>
           </footer>
         </div>
+        )}
       </div>
 
       {/* Print Styles */}

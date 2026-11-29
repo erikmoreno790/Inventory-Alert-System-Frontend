@@ -12,7 +12,7 @@ import {
 import Sidebar from "../components/Sidebar";
 import api from "../api";
 import AlertMessage from "../components/AlertMessage";
-import { getTodayLocal, toInputDateFormat } from "../utils/dateUtils";
+import { getTodayLocal } from "../utils/dateUtils";
 
 const EditarCotizacionPage = () => {
   const navigate = useNavigate();
@@ -607,7 +607,7 @@ const EditarCotizacionPage = () => {
                       alt={`Imagen ${idx + 1}`}
                       className="w-full h-32 object-cover"
                     />
-                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all flex items-center justify-center">
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all flex items-center justify-center">
                       <button
                         onClick={() => handleDeleteImage(img.url)}
                         className="opacity-0 group-hover:opacity-100 bg-red-600 hover:bg-red-700 text-white p-2 rounded-full transition transform hover:scale-110"
@@ -676,7 +676,7 @@ const EditarCotizacionPage = () => {
                       >
                         ✕
                       </button>
-                      <p className="text-xs text-gray-600 p-1 truncate bg-white bg-opacity-90">
+                      <p className="text-xs text-gray-600 p-1 truncate bg-white/90">
                         {file.name}
                       </p>
                     </div>

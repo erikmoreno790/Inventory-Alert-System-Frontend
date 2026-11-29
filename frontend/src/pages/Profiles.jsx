@@ -292,10 +292,6 @@ const Profiles = () => {
     switch (role) {
       case "admin":
         return "bg-purple-100 text-purple-800 border-purple-300";
-      case "inventario":
-        return "bg-blue-100 text-blue-800 border-blue-300";
-      case "compras":
-        return "bg-green-100 text-green-800 border-green-300";
       case "user":
         return "bg-gray-100 text-gray-800 border-gray-300";
       default:
@@ -307,9 +303,6 @@ const Profiles = () => {
     switch (role) {
       case "admin":
         return <Shield size={14} />;
-      case "inventario":
-      case "compras":
-        return <UserCog size={14} />;
       default:
         return <User size={14} />;
     }
@@ -484,7 +477,7 @@ const Profiles = () => {
           )}
 
           {/* Summary Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
             <div className="bg-white rounded-lg shadow-md p-4 border-l-4 border-blue-500">
               <div className="flex items-center justify-between">
                 <div>
@@ -507,26 +500,15 @@ const Profiles = () => {
                 <Shield className="text-purple-500" size={32} />
               </div>
             </div>
-            <div className="bg-white rounded-lg shadow-md p-4 border-l-4 border-blue-500">
+            <div className="bg-white rounded-lg shadow-md p-4 border-l-4 border-gray-500">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-600">Inventario</p>
+                  <p className="text-sm text-gray-600">Usuarios</p>
                   <p className="text-2xl font-bold text-gray-800">
-                    {users.filter((u) => u.rol === "inventario").length}
+                    {users.filter((u) => u.rol === "user").length}
                   </p>
                 </div>
-                <UserCog className="text-blue-500" size={32} />
-              </div>
-            </div>
-            <div className="bg-white rounded-lg shadow-md p-4 border-l-4 border-green-500">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-600">Compras</p>
-                  <p className="text-2xl font-bold text-gray-800">
-                    {users.filter((u) => u.rol === "compras").length}
-                  </p>
-                </div>
-                <UserCog className="text-green-500" size={32} />
+                <UserCog className="text-gray-500" size={32} />
               </div>
             </div>
           </div>
@@ -535,7 +517,7 @@ const Profiles = () => {
 
       {/* Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xl font-bold text-gray-800">
@@ -676,8 +658,6 @@ const Profiles = () => {
                   >
                     <option value="user">Usuario</option>
                     <option value="admin">Administrador</option>
-                    <option value="inventario">Inventario</option>
-                    <option value="compras">Compras</option>
                   </select>
                   <p className="text-xs text-gray-500 mt-1">
                     Los roles determinan los permisos del usuario en el sistema

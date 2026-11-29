@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link
@@ -14,6 +14,14 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sistema de Cotizaciones</title>
+    <!-- Aplica el tema guardado antes de cargar React para evitar un parpadeo de colores (ver src/theme/tema.js) -->
+    <script>
+      try {
+        document.documentElement.classList.toggle('tema-navidad', (localStorage.getItem('tema') || 'navidad') === 'navidad');
+      } catch (e) {
+        document.documentElement.classList.add('tema-navidad');
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

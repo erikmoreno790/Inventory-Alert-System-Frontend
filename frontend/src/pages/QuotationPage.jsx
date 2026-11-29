@@ -1,13 +1,16 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import api from "../api";
 import AlertMessage from "../components/AlertMessage";
-import { getTodayLocal } from "../utils/dateUtils";
+import { getTodayLocal, formatDateLocal } from "../utils/dateUtils";
 import RepuestoSearchModal from "../components/RepuestoSearchModal";
 import QuotationItemsSidebar from "../components/QuotationItemsSidebar";
+import { Gift } from "lucide-react";
+import useTema from "../theme/useTema";
 
 const NuevaCotizacionPage = () => {
+  const { esNavidad } = useTema();
   const navigate = useNavigate();
   const [alert, setAlert] = useState({ type: "", message: "", show: false });
 
@@ -143,6 +146,12 @@ const NuevaCotizacionPage = () => {
   // Estados para validación
   const [errorTelefono, setErrorTelefono] = useState("");
   const [errorPlaca, setErrorPlaca] = useState("");
+
+  // Sugerencia de datos por placa (CR-2026-002)
+  const [sugerenciaPlaca, setSugerenciaPlaca] = useState(null);
+  const [buscandoPlaca, setBuscandoPlaca] = useState(false);
+  const [ultimoKilometraje, setUltimoKilometraje] = useState(null);
+  const placaConsultada = useRef("");
 
   // Estados para el modal de búsqueda de repuestos
   const [modalRepuestoOpen, setModalRepuestoOpen] = useState(false);
@@ -280,7 +289,61 @@ const NuevaCotizacionPage = () => {
   const handlePlacaChange = (e) => {
     const valor = e.target.value.toUpperCase();
     setCotizacion({ ...cotizacion, placa: valor });
-    validarPlaca(valor);
+    const valida = validarPlaca(valor);
+
+    // Con la placa completa y válida, buscar datos de visitas anteriores
+    if (valida && valor.length === 6) {
+      buscarSugerenciaPlaca(valor);
+    } else {
+      placaConsultada.current = "";
+      setBuscandoPlaca(false);
+      setSugerenciaPlaca(null);
+      setUltimoKilometraje(null);
+    }
+  };
+
+  // 🔹 Consultar datos asociados a la placa (última cotización / registro de vehículos)
+  const buscarSugerenciaPlaca = async (placa) => {
+    placaConsultada.current = placa;
+    setBuscandoPlaca(true);
+    try {
+      const { data } = await api.get(
+        `/cotizaciones/sugerencia/${encodeURIComponent(placa)}`
+      );
+      // Ignorar respuestas de una placa que el usuario ya cambió
+      if (placaConsultada.current !== placa) return;
+      if (data.encontrado) {
+        setSugerenciaPlaca(data);
+        setUltimoKilometraje(data.ultimo_kilometraje);
+      } else {
+        setSugerenciaPlaca(null);
+        setUltimoKilometraje(null);
+      }
+    } catch (error) {
+      // La sugerencia es una ayuda: si falla, el formulario sigue funcionando normal
+      console.error("Error buscando datos de la placa:", error);
+    } finally {
+      if (placaConsultada.current === placa) setBuscandoPlaca(false);
+    }
+  };
+
+  // 🔹 El usuario confirma: rellenar los campos con los datos sugeridos
+  const aplicarSugerenciaPlaca = () => {
+    if (!sugerenciaPlaca) return;
+    const { datos } = sugerenciaPlaca;
+    const nuevosValores = Object.fromEntries(
+      Object.entries(datos).filter(([, valor]) => valor)
+    );
+
+    // El vehículo sugerido debe existir en el selector para mostrarse
+    if (nuevosValores.vehiculo && !listaVehiculos.includes(nuevosValores.vehiculo)) {
+      setListaVehiculos([...listaVehiculos, nuevosValores.vehiculo]);
+    }
+    setMostrarInputVehiculo(false);
+
+    setCotizacion({ ...cotizacion, ...nuevosValores });
+    if (nuevosValores.telefono) validarTelefono(nuevosValores.telefono);
+    setSugerenciaPlaca(null);
   };
 
   // 🔹 Manejar cambio de vehículo
@@ -633,7 +696,8 @@ const NuevaCotizacionPage = () => {
       <div className="flex-1 md:ml-64">
         <main className="p-6 max-w-7xl mx-auto">
           <div className="mb-6">
-            <h1 className="text-3xl font-bold text-gray-800 text-center">
+            <h1 className="text-3xl font-bold text-gray-800 text-center flex items-center justify-center gap-3">
+              {esNavidad && <Gift className="text-indigo-700" size={28} aria-hidden="true" />}
               Nueva Cotización
             </h1>
           </div>
@@ -647,6 +711,80 @@ const NuevaCotizacionPage = () => {
               onChange={handleChange}
               className="border p-2"
             />
+            {/* Placa primero: al escribirla se sugieren los datos de visitas anteriores */}
+            <div>
+              <input
+                name="placa"
+                type="text"
+                maxLength="6"
+                value={cotizacion.placa}
+                onChange={handlePlacaChange}
+                placeholder="Placa del vehículo * (ABC123)"
+                className={`border p-2 w-full ${
+                  errorPlaca ? "border-red-500" : ""
+                }`}
+              />
+              {errorPlaca && (
+                <p className="text-xs text-red-600 mt-1">{errorPlaca}</p>
+              )}
+              {buscandoPlaca && (
+                <p className="text-xs text-gray-500 mt-1">
+                  Buscando datos de la placa...
+                </p>
+              )}
+            </div>
+
+            {sugerenciaPlaca && (
+              <div
+                role="status"
+                className="sm:col-span-2 border border-indigo-300 bg-indigo-50 rounded-lg p-3"
+              >
+                <p className="text-sm font-semibold text-indigo-900">
+                  Datos encontrados para {sugerenciaPlaca.placa}
+                  {sugerenciaPlaca.ultima_fecha && (
+                    <span className="font-normal text-indigo-700">
+                      {" "}
+                      · última cotización{" "}
+                      {formatDateLocal(sugerenciaPlaca.ultima_fecha)}
+                      {sugerenciaPlaca.total_cotizaciones > 1 &&
+                        ` (${sugerenciaPlaca.total_cotizaciones} en total)`}
+                    </span>
+                  )}
+                </p>
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 mt-2 text-sm text-gray-800">
+                  {[
+                    ["Cliente", sugerenciaPlaca.datos.nombre_cliente],
+                    ["NIT/CC", sugerenciaPlaca.datos.nit_cc],
+                    ["Teléfono", sugerenciaPlaca.datos.telefono],
+                    ["Vehículo", sugerenciaPlaca.datos.vehiculo],
+                  ]
+                    .filter(([, valor]) => valor)
+                    .map(([etiqueta, valor]) => (
+                      <div key={etiqueta} className="flex gap-1">
+                        <dt className="text-gray-500">{etiqueta}:</dt>
+                        <dd className="font-medium">{valor}</dd>
+                      </div>
+                    ))}
+                </dl>
+                <div className="flex flex-wrap gap-2 mt-3">
+                  <button
+                    type="button"
+                    onClick={aplicarSugerenciaPlaca}
+                    className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm px-4 py-2 rounded"
+                  >
+                    Usar estos datos
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSugerenciaPlaca(null)}
+                    className="bg-white hover:bg-gray-100 border text-gray-700 text-sm px-4 py-2 rounded"
+                  >
+                    Ignorar
+                  </button>
+                </div>
+              </div>
+            )}
+
             <input
               name="nombre_cliente"
               value={cotizacion.nombre_cliente}
@@ -675,22 +813,6 @@ const NuevaCotizacionPage = () => {
               />
               {errorTelefono && (
                 <p className="text-xs text-red-600 mt-1">{errorTelefono}</p>
-              )}
-            </div>
-            <div>
-              <input
-                name="placa"
-                type="text"
-                maxLength="6"
-                value={cotizacion.placa}
-                onChange={handlePlacaChange}
-                placeholder="Placa del vehículo * (ABC123)"
-                className={`border p-2 w-full ${
-                  errorPlaca ? "border-red-500" : ""
-                }`}
-              />
-              {errorPlaca && (
-                <p className="text-xs text-red-600 mt-1">{errorPlaca}</p>
               )}
             </div>
 
@@ -750,13 +872,21 @@ const NuevaCotizacionPage = () => {
               )}
             </div>
 
-            <input
-              name="kilometraje"
-              value={cotizacion.kilometraje}
-              onChange={handleChange}
-              placeholder="Kilometraje"
-              className="border p-2"
-            />
+            <div>
+              <input
+                name="kilometraje"
+                value={cotizacion.kilometraje}
+                onChange={handleChange}
+                placeholder="Kilometraje"
+                className="border p-2 w-full"
+              />
+              {ultimoKilometraje !== null && ultimoKilometraje !== undefined && (
+                <p className="text-xs text-gray-500 mt-1">
+                  Último kilometraje registrado:{" "}
+                  {Number(ultimoKilometraje).toLocaleString("es-CO")} km
+                </p>
+              )}
+            </div>
 
             {/* Selector de mecánico */}
             <div className="relative">
