@@ -13,7 +13,12 @@ import {
   ArrowDownCircle,
   Calendar,
   RefreshCw,
+  Gift,
+  Sparkles,
+  TreePine,
 } from "lucide-react";
+import useTema from "../theme/useTema";
+import AdornoColgante from "../components/navidad/AdornoColgante";
 import { Link } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import useDashboard from "../hooks/useDashboard";
@@ -28,6 +33,9 @@ const DashboardPage = () => {
   const { data, isLoading, refresh } = useDashboard();
 
   const user = JSON.parse(localStorage.getItem("user") || "{}");
+  const { esNavidad } = useTema();
+  // En noviembre y diciembre se desea un próspero año siguiente (igual que el PDF)
+  const anioNuevo = new Date().getMonth() >= 10 ? new Date().getFullYear() + 1 : new Date().getFullYear();
 
   // Función para obtener saludo según la hora
   const getSaludo = () => {
@@ -84,6 +92,31 @@ const DashboardPage = () => {
                   Actualizar
                 </button>
               </div>
+
+              {/* 🎄 Saludo de temporada */}
+              {esNavidad && (
+                <div className="relative mb-8 overflow-hidden rounded-xl bg-blue-900 text-white shadow-md border-b-4 border-amber-400">
+                  <div className="absolute right-6 top-0 hidden sm:flex gap-5">
+                    <AdornoColgante color="vino" hilo={14} tamano={30} />
+                    <AdornoColgante color="verde" hilo={30} tamano={42} />
+                  </div>
+                  <div className="flex items-center gap-4 px-6 py-5 sm:pr-40">
+                    <div className="hidden sm:flex p-3 rounded-full bg-indigo-700 border border-amber-400">
+                      <Gift className="text-amber-300" size={26} />
+                    </div>
+                    <div>
+                      <p className="text-xl sm:text-2xl font-semibold" style={{ fontFamily: "var(--font-heading)" }}>
+                        Feliz navidad y próspero año {anioNuevo}
+                      </p>
+                      <p className="text-sm text-amber-200 flex items-center gap-1.5 mt-1">
+                        <Sparkles size={14} aria-hidden="true" />
+                        Les desea Frenos y Servicios del Valle
+                        <TreePine size={14} aria-hidden="true" />
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* KPIs Principales */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">

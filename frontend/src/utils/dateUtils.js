@@ -29,6 +29,17 @@ export const formatDateLocal = (dateInput) => {
 };
 
 /**
+ * Formatea una fecha en formato largo en español ("29 de marzo de 2026") sin conversión de timezone
+ * @param {string|Date} dateInput - Fecha en formato ISO string o objeto Date
+ * @returns {string}
+ */
+export const formatDateLongLocal = (dateInput) => {
+    if (!dateInput) return "";
+    const [day, month, year] = formatDateLocal(dateInput).split("/").map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
+};
+
+/**
  * Formatea una fecha como string local con hora (dd/MM/yyyy HH:mm)
  * @param {string|Date} dateInput - Fecha en formato ISO string o objeto Date
  * @returns {string} Fecha formateada como "dd/MM/yyyy HH:mm"

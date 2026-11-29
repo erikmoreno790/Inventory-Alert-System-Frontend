@@ -6,8 +6,11 @@ import AlertMessage from "../components/AlertMessage";
 import { getTodayLocal, formatDateLocal } from "../utils/dateUtils";
 import RepuestoSearchModal from "../components/RepuestoSearchModal";
 import QuotationItemsSidebar from "../components/QuotationItemsSidebar";
+import { Gift } from "lucide-react";
+import useTema from "../theme/useTema";
 
 const NuevaCotizacionPage = () => {
+  const { esNavidad } = useTema();
   const navigate = useNavigate();
   const [alert, setAlert] = useState({ type: "", message: "", show: false });
 
@@ -693,7 +696,8 @@ const NuevaCotizacionPage = () => {
       <div className="flex-1 md:ml-64">
         <main className="p-6 max-w-7xl mx-auto">
           <div className="mb-6">
-            <h1 className="text-3xl font-bold text-gray-800 text-center">
+            <h1 className="text-3xl font-bold text-gray-800 text-center flex items-center justify-center gap-3">
+              {esNavidad && <Gift className="text-indigo-700" size={28} aria-hidden="true" />}
               Nueva Cotización
             </h1>
           </div>
