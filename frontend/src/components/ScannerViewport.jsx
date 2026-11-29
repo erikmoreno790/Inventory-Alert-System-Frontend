@@ -15,7 +15,7 @@ export default function ScannerViewport({ scanning, videoRef }) {
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="w-96 h-64 border-4 border-red-500 border-dashed rounded-2xl animate-pulse"></div>
         </div>
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black bg-opacity-80 text-white px-8 py-4 rounded-full text-2xl font-bold animate-pulse">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-black/80 text-white px-8 py-4 rounded-full text-2xl font-bold animate-pulse">
           Escaneando...
         </div>
       </div>

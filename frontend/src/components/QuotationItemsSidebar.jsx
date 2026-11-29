@@ -23,7 +23,7 @@ const QuotationItemsSidebar = ({
     <>
       {/* Overlay oscuro solo en móviles */}
       <div
-        className={`fixed inset-0 bg-black bg-opacity-50 transition-opacity duration-300 lg:hidden z-40 ${
+        className={`fixed inset-0 bg-black/50 transition-opacity duration-300 lg:hidden z-40 ${
           isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
         onClick={onClose}
