@@ -1141,8 +1141,10 @@ const NuevaCotizacionPage = () => {
               </div>
             </div>
 
-            {/* Cards de Items con scroll independiente en móviles/tablets */}
-            <div className="space-y-4 lg:space-y-4 max-h-[calc(100vh-28rem)] lg:max-h-none overflow-y-auto lg:overflow-visible pr-2 lg:pr-0 scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-200">
+            {/* Cards de Items: fluyen con la página. Sin caja con scroll propio:
+                en el celular su alto (100vh - 28rem) quedaba en ~200px, o en 0 al abrir
+                el teclado, y atrapaba el gesto de deslizar hacia arriba. */}
+            <div className="space-y-4">
               {items.length === 0 ? (
                 <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl p-8 text-center">
                   <div className="text-gray-400 mb-2">
